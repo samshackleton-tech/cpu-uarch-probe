@@ -1,0 +1,230 @@
+{
+  "cpu_model": "AMD Ryzen AI 7 PRO 350 w/ Radeon 860M",
+  "target": "x86_64",
+  "os": "Linux",
+  "sim_arch": "zen5",
+  "date_utc": "2026-12-20",
+  "meta": {
+    "mode": "perf_event_open",
+    "freq_ghz": "3.519",
+    "alt_over_add": "0.9995"
+  },
+  "latencies": {
+    "lat_add_gpr": 1.0,
+    "lat_or_gpr": 1.0,
+    "lat_vpaddd_xmm": 2.001,
+    "lat_vpxor_xmm": 2.001,
+    "lat_vpaddd_zmm": 2.001,
+    "lat_vpxord_zmm": 2.001,
+    "lat_vprord_zmm": 2.001
+  },
+  "sim_accuracy": {
+    "n": 22,
+    "within_10pct": 13,
+    "within_10pct_rate": 59.1,
+    "within_15pct": 15,
+    "median_abs_err_pct": 7.2,
+    "mean_abs_err_pct": 15.5
+  },
+  "llvm_mca_accuracy": null,
+  "records": [
+    {
+      "name": "probe_fusion_cmp",
+      "kind": "probe",
+      "loop_insns": 4,
+      "sim": 1.0,
+      "sim_bottleneck": "dependency",
+      "llvm_mca": null,
+      "measured": 1.0021
+    },
+    {
+      "name": "probe_nofusion_sep",
+      "kind": "probe",
+      "loop_insns": 4,
+      "sim": 1.0,
+      "sim_bottleneck": "dependency",
+      "llvm_mca": null,
+      "measured": 1.0025
+    },
+    {
+      "name": "probe_mov_elim",
+      "kind": "probe",
+      "loop_insns": 15,
+      "sim": 2.0,
+      "sim_bottleneck": "frontend",
+      "llvm_mca": null,
+      "measured": 1.7517
+    },
+    {
+      "name": "probe_alu_wide",
+      "kind": "probe",
+      "loop_insns": 15,
+      "sim": 3.0,
+      "sim_bottleneck": "dependency",
+      "llvm_mca": null,
+      "measured": 2.8966
+    },
+    {
+      "name": "probe_dep_chain",
+      "kind": "probe",
+      "loop_insns": 13,
+      "sim": 10.0,
+      "sim_bottleneck": "dependency",
+      "llvm_mca": null,
+      "measured": 10.0005
+    },
+    {
+      "name": "probe_load_mix",
+      "kind": "probe",
+      "loop_insns": 11,
+      "sim": 2.0,
+      "sim_bottleneck": "ports:AGU0",
+      "llvm_mca": null,
+      "measured": 2.1986
+    },
+    {
+      "name": "probe_self_mov_dep",
+      "kind": "probe",
+      "loop_insns": 7,
+      "sim": 3.0,
+      "sim_bottleneck": "dependency",
+      "llvm_mca": null,
+      "measured": 3.0005
+    },
+    {
+      "name": "real_sse2_g_round",
+      "kind": "real",
+      "loop_insns": 29,
+      "sim": 32.0,
+      "sim_bottleneck": "dependency",
+      "llvm_mca": null,
+      "measured": 33.8151
+    },
+    {
+      "name": "probe_zmm_vpaddd",
+      "kind": "probe512",
+      "loop_insns": 19,
+      "sim": 4.0,
+      "sim_bottleneck": "ports:FP0",
+      "llvm_mca": null,
+      "measured": 8.0014
+    },
+    {
+      "name": "probe_zmm_vpxord",
+      "kind": "probe512",
+      "loop_insns": 19,
+      "sim": 4.0,
+      "sim_bottleneck": "ports:FP0",
+      "llvm_mca": null,
+      "measured": 8.0011
+    },
+    {
+      "name": "probe_zmm_vprord",
+      "kind": "probe512",
+      "loop_insns": 19,
+      "sim": 8.0,
+      "sim_bottleneck": "ports:FP0",
+      "llvm_mca": null,
+      "measured": 16.0008
+    },
+    {
+      "name": "probe_zmm_b3_g4",
+      "kind": "real512",
+      "loop_insns": 59,
+      "sim": 28.0,
+      "sim_bottleneck": "dependency",
+      "llvm_mca": null,
+      "measured": 39.1263
+    },
+    {
+      "name": "rand_00_scalar",
+      "kind": "rand:scalar",
+      "loop_insns": 15,
+      "sim": 3.0,
+      "sim_bottleneck": "dependency",
+      "llvm_mca": null,
+      "measured": 3.0227
+    },
+    {
+      "name": "rand_01_scalar_mem",
+      "kind": "rand:scalar_mem",
+      "loop_insns": 19,
+      "sim": 4.0,
+      "sim_bottleneck": "ports:AGU0",
+      "llvm_mca": null,
+      "measured": 4.0824
+    },
+    {
+      "name": "rand_02_sse",
+      "kind": "rand:sse",
+      "loop_insns": 21,
+      "sim": 12.0,
+      "sim_bottleneck": "dependency",
+      "llvm_mca": null,
+      "measured": 12.3862
+    },
+    {
+      "name": "rand_03_mixed",
+      "kind": "rand:mixed",
+      "loop_insns": 21,
+      "sim": 3.0,
+      "sim_bottleneck": "frontend",
+      "llvm_mca": null,
+      "measured": 2.669
+    },
+    {
+      "name": "rand_04_avx512",
+      "kind": "rand:avx512",
+      "loop_insns": 27,
+      "sim": 5.0,
+      "sim_bottleneck": "dependency",
+      "llvm_mca": null,
+      "measured": 8.9736
+    },
+    {
+      "name": "rand_05_scalar",
+      "kind": "rand:scalar",
+      "loop_insns": 21,
+      "sim": 5.0,
+      "sim_bottleneck": "dependency",
+      "llvm_mca": null,
+      "measured": 5.1833
+    },
+    {
+      "name": "rand_06_scalar_mem",
+      "kind": "rand:scalar_mem",
+      "loop_insns": 19,
+      "sim": 4.0,
+      "sim_bottleneck": "ports:AGU1",
+      "llvm_mca": null,
+      "measured": 4.0019
+    },
+    {
+      "name": "rand_07_sse",
+      "kind": "rand:sse",
+      "loop_insns": 27,
+      "sim": 8.0,
+      "sim_bottleneck": "dependency",
+      "llvm_mca": null,
+      "measured": 8.7877
+    },
+    {
+      "name": "rand_08_mixed",
+      "kind": "rand:mixed",
+      "loop_insns": 25,
+      "sim": 4.0,
+      "sim_bottleneck": "dependency",
+      "llvm_mca": null,
+      "measured": 3.0025
+    },
+    {
+      "name": "rand_09_avx512_mix",
+      "kind": "rand:avx512_mix",
+      "loop_insns": 19,
+      "sim": 3.0,
+      "sim_bottleneck": "frontend",
+      "llvm_mca": null,
+      "measured": 3.7886
+    }
+  ]
+}
